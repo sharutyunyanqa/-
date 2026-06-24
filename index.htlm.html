@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сила видимости — Cross+Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #111010;
+    --paper: #F8F6F2;
+    --accent: #C8A882;
+    --muted: #8A8378;
+    --rule: #D9D4CB;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 10;
+  }
+  .logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .issue-tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── HERO IMAGE ── */
+  .hero-image {
+    width: 100%;
+    height: 70vh;
+    min-height: 420px;
+    max-height: 620px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    filter: brightness(0.75);
+  }
+  .hero-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 48px 40px;
+    background: linear-gradient(to top, rgba(17,16,16,0.85) 0%, transparent 100%);
+  }
+  .hero-category {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 4px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 300;
+    line-height: 1.08;
+    color: #F8F6F2;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .hero-title em { font-style: italic; color: rgba(248,246,242,0.65); }
+  .hero-deck {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(248,246,242,0.8);
+    max-width: 560px;
+  }
+
+  /* ── BYLINE ── */
+  .byline-bar {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .byline-text {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .byline-rule { flex: 1; height: 1px; background: var(--rule); }
+
+  /* ── ARTICLE BODY ── */
+  .article-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 52px 48px 24px;
+  }
+  .article-body p { margin-bottom: 26px; }
+
+  /* ── INTRO TEXT ── */
+  .intro-p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 32px !important;
+  }
+
+  /* ── CHAPTER ── */
+  .chapter { margin: 60px 0 22px; }
+  .chapter-number {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3.2vw, 32px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.38;
+    color: var(--ink);
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 28px;
+    margin: 48px 0 48px -28px;
+  }
+
+  /* ── INLINE IMAGE ── */
+  .inline-image {
+    margin: 48px -48px;
+    overflow: hidden;
+  }
+  .inline-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+  }
+  .inline-image figcaption {
+    padding: 12px 48px 0;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .inline-image-half {
+    margin: 40px 0;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .inline-image-half img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+  .inline-image-half figcaption {
+    padding: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    margin: 36px 0 40px;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 118px 16px 1fr;
+    gap: 0 18px;
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .tl-item:first-child { border-top: 0.5px solid var(--rule); }
+  .tl-date {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: right;
+    padding-top: 3px;
+    line-height: 1.4;
+  }
+  .tl-dot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 5px;
+  }
+  .tl-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    background: var(--paper);
+    flex-shrink: 0;
+  }
+  .tl-dot.now {
+    background: var(--accent);
+    border-color: var(--accent);
+    width: 9px; height: 9px;
+  }
+  .tl-vline {
+    flex: 1;
+    width: 0.5px;
+    background: var(--rule);
+    margin-top: 5px;
+  }
+  .tl-item:last-child .tl-vline { display: none; }
+  .tl-content { padding-bottom: 4px; }
+  .tl-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+  .tl-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: var(--white);
+    border-top: 2px solid var(--ink);
+    padding: 28px 32px;
+    margin: 44px 0;
+  }
+  .highlight-box p {
+    margin: 0 !important;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  /* ── AI POINTS ── */
+  .ai-points { margin: 24px 0 28px; display: flex; flex-direction: column; gap: 16px; }
+  .ai-point { display: grid; grid-template-columns: 18px 1fr; gap: 0 14px; font-size: 16px; line-height: 1.7; }
+  .ai-dash { color: var(--accent); font-size: 18px; font-family: 'Cormorant Garamond', serif; }
+
+  /* ── FORMATS TABLE ── */
+  .formats-list { margin: 32px 0 36px; border-top: 1px solid var(--rule); }
+  .format-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0 24px;
+    padding: 14px 0;
+    border-bottom: 0.5px solid var(--rule);
+    font-size: 15px;
+    align-items: baseline;
+  }
+  .format-tool {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .format-desc { color: var(--ink); line-height: 1.6; }
+
+  /* ── CHAPTER ILLUS ── */
+  .chapter-illus {
+    margin: 44px -48px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .chapter-illus img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: brightness(0.88) saturate(0.9);
+  }
+  .chapter-illus-label {
+    position: absolute;
+    bottom: 16px;
+    left: 48px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(248,246,242,0.7);
+  }
+
+  /* ── OUTRO ── */
+  .outro {
+    background: var(--ink);
+    padding: 80px 48px;
+    margin-top: 0;
+  }
+  .outro-inner { max-width: 620px; margin: 0 auto; }
+  .outro-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 36px;
+  }
+  .outro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    color: var(--paper);
+  }
+  .outro p:last-of-type { margin-bottom: 0; }
+  .outro strong { font-weight: 400; font-style: italic; color: var(--accent); }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    padding: 24px 48px;
+    border-top: 1px solid #2a2a2a;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .site-header { padding: 20px 24px; }
+    .hero-image-caption { padding: 40px 24px 28px; }
+    .byline-bar { padding: 20px 24px; }
+    .article-body { padding: 40px 24px 24px; }
+    .pull-quote { margin-left: 0; padding-left: 20px; }
+    .inline-image { margin: 36px -24px; }
+    .inline-image img { height: 280px; }
+    .inline-image figcaption { padding-left: 24px; }
+    .chapter-illus { margin: 36px -24px 0; }
+    .chapter-illus-label { left: 24px; }
+    .outro { padding: 56px 24px; }
+    .site-footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .tl-item { grid-template-columns: 90px 14px 1fr; gap: 0 12px; }
+    .format-row { grid-template-columns: 90px 1fr; gap: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a class="logo" href="#">Cross<span>+</span>Hub</a>
+  <span class="issue-tag">Выпуск № 01 · 2026</span>
+</header>
+
+<!-- HERO IMAGE -->
+<div class="hero-image">
+  <img
+    src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=1600&q=80&auto=format&fit=crop"
+    alt="Фотограф за работой в студии"
+    loading="eager"
+  />
+  <div class="hero-image-caption">
+    <span class="hero-category">Главная тема</span>
+    <h1 class="hero-title">
+      Сила видимости:<br>
+      <em>от следа на стене до AI</em>
+    </h1>
+    <p class="hero-deck">
+      Эволюция визуального контента — это история человеческого желания быть понятым.
+    </p>
+  </div>
+</div>
+
+<!-- BYLINE -->
+<div class="byline-bar">
+  <span class="byline-text">Cross+Hub Editorial</span>
+  <div class="byline-rule"></div>
+  <span class="byline-text">Милан, июнь 2026</span>
+</div>
+
+<!-- ARTICLE -->
+<article class="article-body">
+
+  <p class="intro-p">
+    Эволюция визуального контента — это не история технологий. Это история человеческого желания быть понятым. Сохранить опыт. Передать смысл. Оставить след. И каждый раз, когда появлялся новый инструмент, кто-то боялся — а кто-то двигался вперёд.
+  </p>
+
+  <p>
+    Визуальный контент не появился вместе с социальными сетями или смартфонами. Его история начинается в тот момент, когда человек впервые осознал: изображение способно удержать мимолётное — событие, страх, ритуал, идею — и передать его тому, кто не был рядом.
+  </p>
+
+  <p>
+    С тех пор каждый новый инструмент менял не просто технику. Он менял саму архитектуру связи между автором и зрителем, между образом и доверием, между идеей и её восприятием. И каждый раз это выглядело как угроза — пока не становилось новой возможностью.
+  </p>
+
+  <!-- CHAPTER I -->
+  <div class="chapter">
+    <span class="chapter-number">Глава I</span>
+    <h2 class="chapter-title">Краткая история. Очень краткая</h2>
+  </div>
+
+  <p>Не будем делать из этого учебник. Вот главное — в одной линии.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <span class="tl-date">~36 000 до н.э.</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Пещерная живопись</p>
+        <p class="tl-desc">Первый контент в истории. Не украшение — передача опыта тому, кто придёт после. Охотник, нарисовавший бизона, создал то, что мы сегодня называем «полезным постом».</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">~3000 до н.э.</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Египет: первая дизайн-система</p>
+        <p class="tl-desc">Иероглиф — одновременно буква, символ и картина. Строгие правила: размер, цвет, жест — всё кодирует смысл. Первый брендбук в истории.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">V–XV вв.</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Витражи и иконы</p>
+        <p class="tl-desc">Визуальный язык для общества, где не все умеют читать. Сила образа рождается не из реализма, а из атмосферы, ритма и символа. Именно это сегодня делают премиальные бренды в своих кампейнах.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">~1440</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Печатный станок</p>
+        <p class="tl-desc">Первое масштабирование визуального контента. Гравюры Дюрера стали одним из ранних примеров того, как изображение могло выйти за пределы мастерской и получить широкую аудиторию.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">XIV–XVI вв.</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Ренессанс и рождение авторского взгляда</p>
+        <p class="tl-desc">Художник перестаёт быть анонимным ремесленником. Леонардо, Микеланджело — первые «бренды» в истории визуального искусства. Мы до сих пор платим за имя, а не за технику.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">1839</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Фотография</p>
+        <p class="tl-desc">Поль Деларош объявил: «Живопись мертва». Он ошибся. Живопись освободилась — и родила импрессионизм, экспрессионизм, абстракцию. Урок, который повторится ещё несколько раз.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">1895–1960-е</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Кино и телевидение</p>
+        <p class="tl-desc">Изображение получает время и ритм. Монтаж, крупный план, музыка, пауза — новый язык. Визуальный контент становится переживанием. Весь современный production — родом отсюда.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">1990–2000-е</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Цифровая революция</p>
+        <p class="tl-desc">Photoshop 1.0 — 1990 год. Люди перестали платить за доступ к технике. Начали платить за взгляд.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">2004–2016</span>
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">Социальные сети и Instagram</p>
+        <p class="tl-desc">Визуальная грамотность аудитории выросла невероятно — просто от ежедневного скролла. Зритель теперь видит разницу между хорошим и плохим кадром. Планка для профессионалов поднялась.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-date">2016 — сейчас</span>
+      <div class="tl-dot-col"><div class="tl-dot now"></div><div class="tl-vline"></div></div>
+      <div class="tl-content">
+        <p class="tl-title">TikTok, reels, вертикальный формат</p>
+        <p class="tl-desc">Аутентичность бьёт полировку. Бренды, научившиеся говорить по-человечески — без рекламного текста, через живой голос — получили вовлечённость, о которой раньше только мечтали.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <p>
+    Что объединяет все эти точки? Каждый раз новый инструмент не убивал предыдущий — он расширял пространство возможностей. И каждый раз выигрывали не те, у кого был лучший инструмент. Выигрывали те, кто раньше других понял, что с ним делать.
+  </p>
+
+  <!-- ФОТО между главами I и II -->
+  <figure class="inline-image">
+    <img
+      src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=1400&q=80&auto=format&fit=crop"
+      alt="Плёночная фотография — история визуального языка"
+    />
+    <figcaption>Каждый формат оставил след в том, как мы видим и создаём сегодня</figcaption>
+  </figure>
+
+  <!-- CHAPTER II -->
+  <div class="chapter">
+    <span class="chapter-number">Глава II</span>
+    <h2 class="chapter-title">Глянец умер. Да здравствует глянец</h2>
+  </div>
+
+  <p>
+    Коммерческая визуальная культура долгое время жила по одному стандарту: бренд должен выглядеть безупречно. Модные журналы, рекламные кампании, fashion-съёмки превратили изображение в инструмент желания. Свет, поза, цвет, типографика — всё работало на один образ: недосягаемый, идеальный, желанный.
+  </p>
+
+  <p>
+    Это работало. До определённого момента.
+  </p>
+
+  <p>
+    По мере роста скорости коммуникации и объёма визуального шума аудитория стала чувствительнее к выхолощенности и слишком очевидной постановке. Люди ищут не только безупречную картинку, но и живой контекст: процесс, честность, ощущение реального присутствия.
+  </p>
+
+  <p>
+    Это не означает, что качество стало неважным. Наоборот — качественный визуал по-прежнему критичен. Но теперь он должен не отдалять бренд от аудитории, а сокращать дистанцию. Хорошая визуальная подача сегодня не украшает реальность. Она помогает сделать её понятнее и убедительнее.
+  </p>
+
+  <div class="pull-quote">
+    Финальной картинки уже недостаточно. Людям интересен процесс, команда, закулисье. То, что раньше было «неформатом» — сегодня формирует доверие.
+  </div>
+
+  <!-- CHAPTER III -->
+  <div class="chapter">
+    <span class="chapter-number">Глава III</span>
+    <h2 class="chapter-title">Один проект — целая экосистема форматов</h2>
+  </div>
+
+  <p>
+    Сегодня production давно перерос рамки одного съёмочного дня и одного финального материала. Изменилась сама форма присутствия бренда, автора или эксперта в медиапространстве.
+  </p>
+
+  <p>
+    Короткий вертикальный формат приучил считывать смысл за первые секунды. Но это не убило длинные форматы — изменило их роль. Короткий привлекает, длинный удерживает и раскрывает идею глубже. Из одной студийной съёмки профессиональная команда сегодня забирает: основной материал, серию reels, backstage, цитаты для карточек, stories, атмосферные снимки. Один день — целая экосистема контента.
+  </p>
+
+  <!-- ФОТО backstage -->
+  <figure class="inline-image-half">
+    <img
+      src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1200&q=80&auto=format&fit=crop"
+      alt="Backstage фотосъёмки — процесс создания контента"
+    />
+    <figcaption>Backstage — не дополнение к съёмке, а отдельный формат с собственной аудиторией</figcaption>
+  </figure>
+
+  <p>
+    В эпоху визуального перенасыщения неожиданно выросла ценность разговора. Подкасты, интервью, мастер-классы, живые встречи стали важной частью коммуникации. Но даже разговор сегодня обязан быть визуальным. Видеоподкаст — это не запись беседы. Это пространство, свет, посадка героев, жесты, паузы, взгляд. Зритель видит не только что человек говорит, но и как он думает и реагирует.
+  </p>
+
+  <div class="highlight-box">
+    <p>Подкасты, мастер-классы, живые встречи перестали быть дополнением к коммуникации. Они и есть коммуникация.</p>
+  </div>
+
+  <!-- CHAPTER IV -->
+  <div class="chapter">
+    <span class="chapter-number">Глава IV</span>
+    <h2 class="chapter-title">AI без паники: новая глава, а не финал</h2>
+  </div>
+
+  <!-- ФОТО AI + человек -->
+  <figure class="chapter-illus">
+    <img
+      src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1400&q=80&auto=format&fit=crop"
+      alt="Человек и технология — новый визуальный язык"
+    />
+    <span class="chapter-illus-label">AI & Human · 2026</span>
+  </figure>
+
+  <p style="margin-top: 32px;">
+    Фотография казалась угрозой живописи. Кино меняло роль театра. Интернет поставил под вопрос старую медиаиндустрию. Сегодня те же вопросы звучат вокруг AI. И это абсолютно естественно — потому что так было всегда.
+  </p>
+
+  <p>
+    В 2026 году AI — это не убийца творческих профессий. Это высокоскоростной ассистент, который забирает на себя рутину: оптимизирует создание мудбордов, ускоряет пре-продакшен световых схем, расширяет фоны, автоматизирует базовую ретушь. В некоторых production-задачах это заметно сокращает время подготовки и даёт команде больше пространства для выбора.
+  </p>
+
+  <p>
+    Но AI не отменяет человеческий выбор. Он не заменяет вкус, насмотренность, понимание задачи, работу со светом, героем, пространством и аудиторией. По двум причинам, которые вряд ли изменятся в ближайшее время:
+  </p>
+
+  <div class="ai-points">
+    <div class="ai-point">
+      <span class="ai-dash">—</span>
+      <span><strong style="font-weight:500;">Физика реальности.</strong> Алгоритм не чувствует пластику тяжёлых тканей, динамику летящего шёлка и то, как реальный студийный свет подчёркивает фактуру осязаемого продукта. Он генерирует правдоподобный образ — но не живой.</span>
+    </div>
+    <div class="ai-point">
+      <span class="ai-dash">—</span>
+      <span><strong style="font-weight:500;">Эмоциональный интеллект.</strong> AI не умеет генерировать человеческую химию — ту секундную искру, микромимику или харизму, которые рождаются на площадке между живыми людьми. А именно это в конечном счёте продаёт ценность продукта.</span>
+    </div>
+  </div>
+
+  <p>
+    Поэтому главный вопрос сегодняшнего дня — не «заменит ли AI человека?», а «насколько быстро ты научишься использовать этот инструмент для собственного роста?»
+  </p>
+
+  <!-- CHAPTER V -->
+  <div class="chapter">
+    <span class="chapter-number">Глава V</span>
+    <h2 class="chapter-title">Что остаётся неизменным</h2>
+  </div>
+
+  <p>
+    При всей скорости изменений у визуального контента остаётся одна постоянная задача: помогать людям понимать друг друга.
+  </p>
+
+  <p>
+    Инструменты меняются. Форматы ускоряются. Алгоритмы влияют на дистрибуцию. Но в центре по-прежнему остаются идея, человек, взгляд и смысл. Сильный визуальный контент не появляется только потому, что есть техника. Он появляется там, где есть понимание: что мы хотим сказать, кому и зачем.
+  </p>
+
+  <div class="formats-list">
+    <div class="format-row">
+      <span class="format-tool">Фотография</span>
+      <span class="format-desc">даёт образ — и остановившееся мгновение, в котором всё сказано</span>
+    </div>
+    <div class="format-row">
+      <span class="format-tool">Видео</span>
+      <span class="format-desc">даёт движение — и переживание, которое нельзя передать статикой</span>
+    </div>
+    <div class="format-row">
+      <span class="format-tool">Подкаст</span>
+      <span class="format-desc">даёт голос и мысль — живую, рождающуюся прямо сейчас</span>
+    </div>
+    <div class="format-row">
+      <span class="format-tool">Backstage</span>
+      <span class="format-desc">даёт доверие — к процессу, к команде, к тому, как на самом деле делается результат</span>
+    </div>
+    <div class="format-row">
+      <span class="format-tool">Событие</span>
+      <span class="format-desc">даёт живую встречу — то, что не заменит никакой экран</span>
+    </div>
+    <div class="format-row">
+      <span class="format-tool">AI</span>
+      <span class="format-desc">даёт скорость и вариативность — пространство для большего числа идей за меньшее время</span>
+    </div>
+  </div>
+
+  <p>
+    Вместе они создают среду, где у брендов, авторов, экспертов и команд появляется больше способов говорить о себе, объяснять свою ценность и быть услышанными.
+  </p>
+
+</article>
+
+<!-- OUTRO -->
+<section class="outro">
+  <div class="outro-inner">
+    <span class="outro-label">Вместо послесловия</span>
+    <p>
+      Эволюция визуального языка не оставляет профессионалов за бортом. Она предлагает им стать смелее.
+    </p>
+    <p>
+      Выигрывают те, кто умеет соединить две силы: классическое искусство — работу с человеком, светом, пространством, материалом и атмосферой — и новые инструменты, которые ускоряют рутину и расширяют варианты.
+    </p>
+    <p>
+      Будущее визуальной индустрии не принадлежит исключительно алгоритмам. Но оно больше не принадлежит и тем, кто пытается закрыться от прогресса в старых шаблонах.
+    </p>
+    <p>
+      <strong>Оно принадлежит тем, кто готов видеть, создавать и быть услышанным.</strong>
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>Cross+Hub · Выпуск № 01</span>
+  <span>Milano, 2026</span>
+</footer>
+
+</body>
+</html>
